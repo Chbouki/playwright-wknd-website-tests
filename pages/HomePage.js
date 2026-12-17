@@ -1,23 +1,13 @@
-class HomePage {
+import { Header } from './components/Header.js';
 
+export class HomePage {
   constructor(page) {
     this.page = page;
-
-    // Locators
-    this.logo = page.locator('header')
-      .getByRole('img', { name: 'WKND Logo' });
-
-    this.adventuresLink = page
-      .getByRole('link', { name: 'Adventures' })
-      .first();
-
+    this.header = new Header(page);
+    this.url = '/us/en.html';
   }
 
-  // Actions
   async open() {
-    await this.page.goto('https://wknd.site/us/en.html');
+    await this.page.goto('/');
   }
-
 }
-
-export default HomePage;

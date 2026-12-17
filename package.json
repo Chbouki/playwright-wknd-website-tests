@@ -1,9 +1,11 @@
 {
-  "name": "playwright",
+  "name": "playwright-wknd-website-tests",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {},
+  "description": "Playwright tests for the WKND demo website",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

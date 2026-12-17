@@ -1,4 +1,3 @@
-
 name: Playwright Tests
 
 on:
@@ -10,7 +9,6 @@ on:
 
   workflow_dispatch:
 
-
   schedule:
     - cron: '0 1 * * *'
 
@@ -20,30 +18,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Download project source code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Install Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      # 3. Install project dependencies
       - name: Install dependencies
         run: npm ci
 
-      # 4. Install Playwright browsers
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      # 5. Execute tests
       - name: Run Playwright tests
-        run: npx playwright test --project=chromium
+        run: npm test
 
-      # 6. Upload HTML report
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
